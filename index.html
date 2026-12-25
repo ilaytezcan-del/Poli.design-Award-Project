@@ -43,6 +43,7 @@ figure img{transition:scale .6s ease,filter .6s ease}
 @media(hover:hover){figure img:hover{scale:1.015;filter:brightness(1.04)}}
 @media(min-width:801px){.two,.three:has(figure){padding-block:20px}}
 @media(prefers-reduced-motion:reduce){figure img{transition:none}figure img:hover{scale:1}}
+.two img{width:100%;height:auto;aspect-ratio:4/3}@media(min-width:801px){.two,.three:has(figure){padding-block:0}}
 </style></head><body><nav class="side" aria-label="Sections"><a href="#intro" data-t="Intro">Intro</a><a href="#brief" data-t="Brief">Brief</a><a href="#ideation" data-t="Ideation">Ideation</a><a href="#solution" data-t="Solution">Solution</a><a href="#team" data-t="Team">Team</a></nav><main>
 <header class="hero" id="intro"><nav><strong class="win">POLI.design Award Winner<svg viewBox="0 0 260 60" preserveAspectRatio="none" aria-hidden="true"><path d="M205 9C160 1 62 2 24 14C-6 25 4 45 52 52C112 61 214 55 246 39C270 24 232 8 170 5C140 4 112 6 92 9"/></svg></strong></nav>
 <h1>A bedroom designed for you and your cat</h1>
@@ -56,7 +57,7 @@ addEventListener('scroll',spy,{passive:true});addEventListener('resize',spy);spy
 const still=matchMedia('(prefers-reduced-motion: reduce)'),wide=matchMedia('(min-width: 801px)'),H=document.querySelector('.hero');
 function drift(){
 H.style.backgroundPosition=still.matches?'':'center, center calc(50% + '+Math.min(scrollY,H.offsetHeight)*.12+'px)';
-document.querySelectorAll('.two,.three,.team').forEach(g=>{const b=g.getBoundingClientRect();
+document.querySelectorAll('.team').forEach(g=>{const b=g.getBoundingClientRect();
 const p=Math.max(-1,Math.min(1,(b.top+b.height/2-innerHeight/2)/innerHeight));
 g.querySelectorAll(':scope>figure').forEach((f,i)=>f.style.translate=(still.matches||!wide.matches||!(i%2))?'':'0 '+(p*(g.className==='team'?10:20))+'px')})}
 addEventListener('scroll',drift,{passive:true});addEventListener('resize',drift);drift();
